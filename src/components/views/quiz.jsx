@@ -7,6 +7,7 @@ export default function Quiz() {
   const [finished, setFinished] = useState(false);
   const [questions, setQuestions] = useState([]);
   const [start, setStart] = useState(false);
+  const [msg, setMsg] = useState(undefined);
 
   // Fetch questions once
   useEffect(() => {
@@ -40,6 +41,11 @@ export default function Quiz() {
       setSelected(null);
     } else {
       setFinished(true);
+      if (score > 3) {
+        setMsg("Nice job!”, “Keep practicing!");
+      } else {
+        setMsg("Please retake Quiz");
+      }
     }
   };
 
@@ -62,6 +68,7 @@ export default function Quiz() {
           Your score: <span className="font-bold">{score}</span> /{" "}
           {questions.length}
         </p>
+        <p>{msg}</p>
         <button
           onClick={restartQuiz}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
